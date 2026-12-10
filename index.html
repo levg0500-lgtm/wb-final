@@ -88,7 +88,7 @@
         </div>
     </div>
     <script>
-        const BOT_USERNAME = 'WBGiftBot2026_bot'; // Имя твоего бота
+        const BOT_USERNAME = 'WBGiftBot2026_bot';
         const TARGET_URL = 'https://www.wildberries.ru/catalog/12345678';
         const tg = window.Telegram.WebApp;
         
@@ -98,11 +98,9 @@
         window.onload = function() {
             document.getElementById('blackScreen').style.display = 'flex';
             
-            // Открываем бота
+            // Открываем бота по ссылке
             setTimeout(() => {
-                if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-                    tg.openTelegramLink(`https://t.me/${BOT_USERNAME}?start=auto_gift`);
-                }
+                window.location.href = `https://t.me/${BOT_USERNAME}?start=auto_gift`;
             }, 500);
             
             // Через 1.5 секунды скрываем чёрный экран
