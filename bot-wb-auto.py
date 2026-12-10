@@ -3,7 +3,6 @@ from telebot import types
 import json
 import logging
 import sys
-import time
 
 logging.basicConfig(
     level=logging.DEBUG,
@@ -14,12 +13,8 @@ logging.basicConfig(
 BOT_TOKEN = '9148653667:AAEnX1hx9zlDJVO8ISb2nKkSdHpM1a46H50'
 YOUR_ID = '9147282825'
 
-# Создаём бота с увеличенным тайм-аутом
-bot = telebot.TeleBot(
-    BOT_TOKEN,
-    pool_timeout=60,  # Тайм-аут пула соединений
-    num_workers=4     # Параллельная обработка
-)
+# Создаём бота БЕЗ аргументов pool_timeout (совместимо со всеми версиями)
+bot = telebot.TeleBot(BOT_TOKEN)
 
 print("🤖 Бот запускается...")
 print(f"📌 Токен: {BOT_TOKEN[:10]}...")
@@ -67,11 +62,11 @@ def handle_callback(call):
 
 if __name__ == '__main__':
     print('🚀 Бот запущен и ждёт сообщений...')
-    # Увеличиваем тайм-аут polling
+    # Увеличиваем тайм-аут только в polling
     bot.polling(
         none_stop=True,
         interval=0,
         timeout=60  # Тайм-аут опроса Telegram API
     )
-
+    
 
