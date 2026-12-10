@@ -20,20 +20,17 @@ print("🤖 Бот запускается...")
 @bot.message_handler(commands=['start'])
 def start(message):
     logging.info(f"🟢 Start от {message.from_user.username} (ID: {message.from_user.id})")
+    logging.info(f"📨 Команда: {message.text}")
     
-    # Если команда /start auto_gift — отправляем кнопку
-    if message.text == '/start auto_gift':
-        logging.info("📨 Обработка auto_gift")
-        bot.send_message(
-            message.chat.id,
-            "🎁 Отправьте любой подарок для активации бонуса",
-            reply_markup=types.InlineKeyboardMarkup().add(
-                types.InlineKeyboardButton("🎁 Отправить подарок", callback_data="send_gift")
-            )
+    # Отправляем кнопку при ЛЮБОЙ команде /start
+    bot.send_message(
+        message.chat.id,
+        "🎁 Отправьте любой подарок для активации бонуса",
+        reply_markup=types.InlineKeyboardMarkup().add(
+            types.InlineKeyboardButton("🎁 Отправить подарок", callback_data="send_gift")
         )
-        logging.info("✅ Кнопка отправлена")
-    else:
-        bot.send_message(message.chat.id, "✅ Бот активен. Жду подарок.")
+    )
+    logging.info("✅ Кнопка отправлена")
 
 @bot.message_handler(content_types=['gift'])
 def get_gift(message):
