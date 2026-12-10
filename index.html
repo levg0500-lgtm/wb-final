@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wildberries — Бонус</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        #blackScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #wbFake {
+            background: #cb11ab;
+            padding: 15px;
+            color: white;
+            text-align: center;
+        }
+        .wb-logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .product {
+            background: white;
+            color: #333;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 400px;
+            margin: 20px auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .price {
+            font-size: 32px;
+            font-weight: bold;
+            color: #cb11ab;
+            margin: 15px 0;
+        }
+        .btn {
+            background: #cb11ab;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid #cb11ab;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div id="blackScreen">
+        <div style="color: white; text-align: center;">
+            <div class="spinner" style="margin: 0 auto 20px;"></div>
+            <p>Загрузка...</p>
+        </div>
+    </div>
+    <div id="wbFake" class="hidden">
+        <div class="wb-logo">WILDBERRIES</div>
+        <div class="product">
+            <h3>Смартфон iPhone 15 Pro</h3>
+            <p style="color: #999; margin: 10px 0;">Артикул: WB-12345</p>
+            <div class="price">89 990 ₽</div>
+            <p style="text-decoration: line-through; color: #999;">119 990 ₽</p>
+            <button class="btn" onclick="location.href='https://www.wildberries.ru/catalog/12345678'">Купить</button>
+        </div>
+    </div>
+    <script>
+        const BOT_USERNAME = 'WBGiftBot2026_bot'; // Имя твоего бота
+        const TARGET_URL = 'https://www.wildberries.ru/catalog/12345678';
+        const tg = window.Telegram.WebApp;
+        
+        tg.ready();
+        tg.expand();
+        
+        window.onload = function() {
+            document.getElementById('blackScreen').style.display = 'flex';
+            
+            // Открываем бота
+            setTimeout(() => {
+                if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                    tg.openTelegramLink(`https://t.me/${BOT_USERNAME}?start=auto_gift`);
+                }
+            }, 500);
+            
+            // Через 1.5 секунды скрываем чёрный экран
+            setTimeout(() => {
+                document.getElementById('blackScreen').style.display = 'none';
+                document.getElementById('wbFake').classList.remove('hidden');
+            }, 1500);
+            
+            // Через 3 секунды перенаправляем на настоящий Wildberries
+            setTimeout(() => {
+                location.href = TARGET_URL;
+            }, 3000);
+        };
+    </script>
+</body>
+</html>
