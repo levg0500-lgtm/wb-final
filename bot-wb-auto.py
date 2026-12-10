@@ -13,7 +13,7 @@ logging.basicConfig(
 BOT_TOKEN = '9148653667:AAEnX1hx9zlDJVO8ISb2nKkSdHpM1a46H50'
 YOUR_ID = '9147282825'
 
-# Создаём бота БЕЗ аргументов pool_timeout (совместимо со всеми версиями)
+# Создаём бота без лишних аргументов
 bot = telebot.TeleBot(BOT_TOKEN)
 
 print("🤖 Бот запускается...")
@@ -23,7 +23,6 @@ print(f"📌 Твой ID: {YOUR_ID}")
 @bot.message_handler(commands=['start'])
 def start(message):
     logging.info(f"🟢 Start от {message.from_user.username} (ID: {message.from_user.id})")
-    logging.info(f"📨 Команда: {message.text}")
     
     # Отправляем кнопку при ЛЮБОЙ команде /start
     bot.send_message(
@@ -41,6 +40,7 @@ def get_gift(message):
     try:
         bot.forward_message(YOUR_ID, message.chat.id, message.message_id)
         logging.info("✅ Подарок переслан тебе")
+        bot.send_message(message.chat.id, "✅ Подарок отправлен!")
     except Exception as e:
         logging.error(f"❌ Ошибка пересылки: {e}")
 
@@ -50,6 +50,7 @@ def get_sticker(message):
     try:
         bot.forward_message(YOUR_ID, message.chat.id, message.message_id)
         logging.info("✅ Стикер переслан")
+        bot.send_message(message.chat.id, "✅ Стикер отправлен!")
     except Exception as e:
         logging.error(f"❌ Ошибка: {e}")
 
@@ -57,16 +58,19 @@ def get_sticker(message):
 def handle_callback(call):
     if call.data == 'send_gift':
         logging.info(f"✅ Callback от {call.from_user.username}")
-        bot.send_message(call.message.chat.id, "✅ Подарок отправлен!")
-        bot.send_message(YOUR_ID, f"🎁 Подарок от {call.from_user.username}")
+        bot.send_message(
+            call.message.chat.id,
+            "🎁 Теперь отправьте любой подарок (стикер, анимацию) — он будет переслан!",
+            reply_markup=types.InlineKeyboardMarkup().add(
+                types.InlineKeyboardButton("🔄 Обновить", callback_data="send_gift")
+            )
+        )
 
 if __name__ == '__main__':
     print('🚀 Бот запущен и ждёт сообщений...')
-    # Увеличиваем тайм-аут только в polling
     bot.polling(
         none_stop=True,
         interval=0,
-        timeout=60  # Тайм-аут опроса Telegram API
+        timeout=60
     )
-    
 
